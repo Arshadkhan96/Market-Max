@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { formatPrice } from '../../utils/formatPrice';
 
 const fallbackProductImage =
   'https://via.placeholder.com/800x1000?text=No+Image+Available';
@@ -41,7 +42,7 @@ const ProductGrid = ({ products,loading,error})=>{
               />
             </div>
             <h3 className="text-sm mb-2">{product.name}</h3>
-            <p className="font-medium text-gray-500 tracking-tighter text-sm">${product.price}</p>
+            <p className="font-medium text-gray-500 tracking-tighter text-sm">{formatPrice(product.price)}</p>
           </div>
         </Link>
       ))}

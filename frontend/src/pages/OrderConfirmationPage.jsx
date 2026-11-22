@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { clearCart } from "../redux/slices/cartSlice";
+import { formatPrice } from "../utils/formatPrice";
 
 const OrderConfirmationPage = () => {
   const dispatch = useDispatch();
@@ -87,7 +88,7 @@ const OrderConfirmationPage = () => {
                     Quantity: {item.quantity}
                   </p>
                 </div>
-                <p className="font-medium text-right">₹{item.price}</p>
+                <p className="font-medium text-right">{formatPrice(item.price)}</p>
               </div>
             ))}
           </div>

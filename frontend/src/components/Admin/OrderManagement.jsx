@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { fetchAllOrders, updateOrdersStatus } from '../../redux/slices/adminOrderSlice'
+import { formatPrice } from '../../utils/formatPrice'
 
 function OrderManagement() {
   const dispatch = useDispatch()
@@ -58,10 +59,7 @@ function OrderManagement() {
 
                   {/* ✅ Safe check for totalPrice (sometimes missing) */}
                   <td className="p-4">
-                    $
-                    {order.totalPrice
-                      ? order.totalPrice.toFixed(2)
-                      : '0.00'}
+                    {formatPrice(order.totalPrice || 0)}
                   </td>
 
                   <td className="p-4">

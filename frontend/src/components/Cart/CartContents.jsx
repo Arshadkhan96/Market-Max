@@ -2,6 +2,7 @@ import React from 'react'
 import { RiDeleteBin3Line } from "react-icons/ri"
 import { useDispatch } from 'react-redux'
 import { removeFromCart, updateCartItemQuantity } from "../../redux/slices/cartSlice"
+import { formatPrice } from "../../utils/formatPrice"
 
 const CartContents = ({ cart, userId, guestId }) => {
     const dispatch = useDispatch()
@@ -100,7 +101,7 @@ const CartContents = ({ cart, userId, guestId }) => {
                     </div>
 
                     <div>
-                        <p>${product.price.toLocaleString()}</p>
+                        <p>{formatPrice(product.price)}</p>
 
                         {/* ❌ FIXED: productId was not defined, replaced with product.productId */}
                         <button onClick={() => handleRemoveFromCart(product.productId, product.size, product.color)}>

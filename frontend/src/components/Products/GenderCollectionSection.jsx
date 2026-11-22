@@ -33,7 +33,8 @@ const GenderCollectionSection = () => {
             <h2 className='text-2xl font-bold text-gray-900 mb-3'> 
               Women's Collection
             </h2>
-            <Link 
+
+            {/* <Link 
               to="/collections/all?gender=women" 
               className={`text-gray-900 underline hover:text-black ${
                 activeGender === 'women' ? 'font-bold text-blue-600' : ''
@@ -42,7 +43,41 @@ const GenderCollectionSection = () => {
               onClick={() => setActiveGender('women')}
             >
               Shop Now
-            </Link>
+            </Link> */}
+
+                      <Link
+            to="/collections/all?gender=women"
+            state={{ fromGenderCollection: true }}
+            onClick={() => setActiveGender('women')}
+            className={`group relative inline-flex items-center gap-2 overflow-hidden rounded bg-neutral-900 px-[18px] py-[11px] text-sm font-medium text-white transition active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff3b14] ${
+              activeGender === 'women' ? 'ring-2 ring-[#ff3b14] ring-offset-2' : ''
+            }`}
+          >
+            {/* red fill that rises on hover */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-0 h-0 w-full bg-[#ff3b14] transition-all duration-300 group-hover:h-full"
+            />
+            <span className="relative z-10">Shop Now</span>
+            <svg
+              className="relative z-10 transition-transform duration-300 group-hover:-translate-y-[3px] group-hover:translate-x-[3px]"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+
+
+
           </div>
         </div>
 
@@ -57,7 +92,9 @@ const GenderCollectionSection = () => {
             <h2 className='text-2xl font-bold text-gray-900 mb-3'> 
               Men's Collection
             </h2>
-            <Link 
+
+
+            {/* <Link 
               to="/collections/all?gender=men" 
               className={`text-gray-900 underline hover:text-black ${
                 activeGender === 'men' ? 'font-bold text-blue-600' : ''
@@ -66,7 +103,39 @@ const GenderCollectionSection = () => {
               onClick={() => setActiveGender('men')}
             >
               Shop Now
+            </Link> */}
+
+               <Link
+              to="/collections/all?gender=men"
+              state={{ fromGenderCollection: true }}
+              onClick={() => setActiveGender('men')}
+              className={`group relative inline-flex items-center gap-2 overflow-hidden rounded bg-neutral-900 px-[18px] py-[11px] text-sm font-medium text-white transition active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff3b14] ${
+                activeGender === 'men' ? 'ring-2 ring-[#ff3b14] ring-offset-2' : ''
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-0 w-full bg-[#ff3b14] transition-all duration-300 group-hover:h-full"
+              />
+              <span className="relative z-10">Shop Now</span>
+              <svg
+                className="relative z-10 transition-transform duration-300 group-hover:-translate-y-[3px] group-hover:translate-x-[3px]"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
             </Link>
+
+
           </div>
         </div>
 

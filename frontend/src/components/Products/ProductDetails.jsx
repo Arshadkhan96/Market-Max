@@ -9,6 +9,7 @@ import {
   fetchSimilarProducts,
 } from "../../redux/slices/productsSlice";
 import { addToCart } from "../../redux/slices/cartSlice";
+import { formatPrice } from "../../utils/formatPrice";
 
 const validObjectId = (v) => typeof v === "string" && /^[a-f\d]{24}$/i.test(v);
 
@@ -147,10 +148,10 @@ const ProductDetails = ({ productId }) => {
               </h1>
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-gray-500 line-through text-lg">
-                  ₹{selectedProduct.originalPrice || selectedProduct.price + 30}
+                  {formatPrice(selectedProduct.originalPrice || selectedProduct.price + 30)}
                 </span>
                 <span className="text-xl font-bold text-red-600">
-                  ₹{selectedProduct.price}
+                  {formatPrice(selectedProduct.price)}
                 </span>
               </div>
               <p className="text-gray-600 mb-4">

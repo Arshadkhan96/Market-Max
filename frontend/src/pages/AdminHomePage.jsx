@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { fetchAdminProduct } from "../redux/slices/adminProductSlice";
 import { fetchAllOrders } from "../redux/slices/adminOrderSlice";
+import { formatPrice } from "../utils/formatPrice";
 
 const AdminHomePage = () => {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ const AdminHomePage = () => {
           {/* Revenue card */}
           <div className="p-4 shadow-md rounded-lg bg-white">
             <h2 className="text-xl font-semibold">Revenue</h2>
-            <p className="text-2xl">${totalSales}</p>
+            <p className="text-2xl">{formatPrice(totalSales)}</p>
           </div>
 
           {/* Total Orders card */}
@@ -90,7 +91,7 @@ const AdminHomePage = () => {
                   >
                     <td className="p-4">{order._id}</td>
                     <td className="p-4">{order.user?.name || "N/A"}</td>
-                    <td className="p-4">${order.totalPrice}</td>
+                    <td className="p-4">{formatPrice(order.totalPrice)}</td>
                     <td className="p-4">{order.status}</td>
                   </tr>
                 ))

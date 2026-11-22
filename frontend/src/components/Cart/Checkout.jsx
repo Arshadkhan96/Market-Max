@@ -4,6 +4,7 @@ import PayPalButton from "./PayPalButton";
 import { useDispatch, useSelector } from "react-redux";
 import { createCheckout } from "../../redux/slices/checkOutSlice";
 import axios from "axios";
+import { formatPrice } from "../../utils/formatPrice";
 
 const Checkout = () => {
   const dispatch = useDispatch();
@@ -183,13 +184,13 @@ const Checkout = () => {
                   <p className="text-gray-500">Color: {product.color || "N/A"}</p>
                 </div>
               </div>
-              <p className="text-xl">${product.price?.toLocaleString()}</p>
+              <p className="text-xl">{formatPrice(product.price)}</p>
             </div>
           ))}
         </div>
         <div className="flex justify-between items-center text-lg mb-4">
           <p>Subtotal</p>
-          <p>${cart.totalPrice?.toLocaleString()}</p>
+          <p>{formatPrice(cart.totalPrice)}</p>
         </div>
         <div className="flex justify-between items-center text-lg">
           <p>Shipping</p>
@@ -197,7 +198,7 @@ const Checkout = () => {
         </div>
         <div className="flex justify-between items-center text-lg mt-4 border-t pt-4">
           <p>Total</p>
-          <p>${cart.totalPrice?.toLocaleString()}</p>
+          <p>{formatPrice(cart.totalPrice)}</p>
         </div>
       </div>
     </div>

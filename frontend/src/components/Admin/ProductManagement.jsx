@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { deleteProduct, fetchAdminProduct } from '../../redux/slices/adminProductSlice'
+import { formatPrice } from '../../utils/formatPrice'
 
 const ProductManagement = () => {
    const dispatch = useDispatch()
@@ -47,7 +48,7 @@ const ProductManagement = () => {
                             <td className="p-4 font-medium text-gray-900 whitespace-nowrap">
                                 {product.name}
                             </td>
-                            <td className='p-4'>${product.price}</td>
+                            <td className='p-4'>{formatPrice(product.price)}</td>
                             <td className='p-4'>{product.sku}</td>
                             <td className='p-4'>
                                 <Link to={`/admin/products/${product._id}/edit`}

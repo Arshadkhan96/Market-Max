@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import axios from 'axios'
+import { formatPrice } from '../../utils/formatPrice'
 
 const fallbackProductImage =
   'https://via.placeholder.com/800x1000?text=No+Image+Available'
@@ -144,7 +145,7 @@ useEffect(() => {
       {/* Scrollable Product Slider */}
       <div
         ref={scrollRef}
-        className="container mx-auto overflow-x-auto overflow-y-hidden flex space-x-6 scroll-smooth px-4 cursor-grab active:cursor-grabbing"
+        className="container mx-auto overflow-x-auto overflow-y-hidden flex space-x-6 scroll-smooth px-4 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUpOrLeave}
@@ -153,19 +154,21 @@ useEffect(() => {
         {newArrivals.map((product) => (
           <div
             key={product._id || product.name}
-            className="min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative transform transition-transform hover:scale-105 duration-300 shadow-md"
+            className="min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] bg-white rounded-lg overflow-hidden transform transition-transform hover:scale-105 duration-300 shadow-md"
           >
-            <img
-              src={getProductImageUrl(product)}
-              alt={getProductImageAlt(product)}
-              className="w-full h-[500px] object-cover rounded-lg"
-            />
-            <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 backdrop-blur-md text-white p-4 rounded-b-lg">
-              <Link to={`/product/${product._id}`} className="block">
-                <h4 className="font-medium">{product.name}</h4>
-                <p className="mt-1">₹{product.price}</p>
-              </Link>
-            </div>
+            <Link to={`/product/${product._id}`} className="block">
+              <div className="bg-neutral-100">
+                <img
+                  src={getProductImageUrl(product)}
+                  alt={getProductImageAlt(product)}
+                  className="w-full aspect-[3/4] object-cover"
+                />
+              </div>
+              <div className="p-4">
+                <h4 className="text-sm font-medium text-gray-900 truncate">{product.name}</h4>
+                <p className="text-sm text-gray-600 mt-1">{formatPrice(product.price)}</p>
+              </div>
+            </Link>
           </div>
         ))}
       </div>

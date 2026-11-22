@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { formatPrice } from "../../utils/formatPrice";
 
 const FilterSideBar = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -207,7 +208,7 @@ const FilterSideBar = () => {
       {/* Price Range Filter */}
       <div className="mb-6">
         <label className="block text-gray-600 font-medium mb-2">
-          Price Range: ${filters.minPrice} - ${filters.maxPrice}
+          Price Range: {formatPrice(filters.minPrice)} - {formatPrice(filters.maxPrice)}
         </label>
         <div className="flex items-center gap-4">
           <input
