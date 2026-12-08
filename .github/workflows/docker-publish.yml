@@ -32,3 +32,6 @@ jobs:
           context: ./frontend
           push: true
           tags: aliarshad786/market-max-frontend:latest
+          build-args: |
+            VITE_BACKEND_URL=
+            VITE_PAYPAL_CLIENT_ID=${{ secrets.VITE_PAYPAL_CLIENT_ID }}

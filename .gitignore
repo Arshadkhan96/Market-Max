@@ -2,7 +2,6 @@
 logs
 *.Logs
 
-
 #Node Modules
 
 /frontend/node_modules/
