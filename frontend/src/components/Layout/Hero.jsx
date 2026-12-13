@@ -13,7 +13,7 @@ const Hero = () => {
                 Vacation <br/> Ready
             </h1>
             <p className="text-sm md:text-lg mb-6 drop-shadow-md">
-                Explore our vacation-ready outfits with fast worldwide Shipping.
+                Explore our vacation-ready outfits with fast worldwide Shipping! (test).
             </p>
 
             {/* <Link to="#" className="bg-white text-gray-950 px-6 py-2 rounded-sm text-lg">
